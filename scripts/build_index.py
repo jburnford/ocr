@@ -26,6 +26,8 @@ LICENCES = {
     "CC0-1.0": ("CC0 1.0", "cc0"),
     "CC-BY-SA-4.0": ("CC BY-SA 4.0", "sa"),
     "CC-BY-NC-4.0": ("CC BY-NC 4.0", "nc"),
+    "CC-BY-NC-3.0": ("CC BY-NC 3.0", "nc"),
+    "CC-BY-4.0": ("CC BY 4.0", "sa"),
 }
 
 
@@ -246,7 +248,9 @@ In the plain-text repositories (ocr_2 onward) each volume is one Markdown file; 
 <p><span class="tag cc0">CC0 1.0</span> for text read from open scans of out-of-copyright works.
 <span class="tag sa">CC BY-SA 4.0</span> where the scan itself carries that licence (most Lloyd's Register volumes).
 <span class="tag nc">CC BY-NC 4.0</span> for the London and Kelly's directories read from University of Leicester
-scans. Each repository's manifest gives the licence of every volume.</p>
+scans. In the Ceylon set, <span class="tag nc">CC BY-NC 3.0</span> for seven BioStor articles and
+<span class="tag sa">CC BY 4.0</span> for four works, following their scans' licences. Each repository's manifest
+gives the licence of every volume.</p>
 
 <h2>How it was made</h2>
 <p>Text read with <a href="https://huggingface.co/datalab-to/chandra-ocr-2">Chandra 2</a>, and for the Colonial Office Lists also with <a href="https://huggingface.co/infly/Infinity-Parser2-Pro">Infinity-Parser2-Pro</a>, and the Philosophical Transactions with <a href="https://github.com/allenai/olmocr">olmOCR</a>, on Digital Research
