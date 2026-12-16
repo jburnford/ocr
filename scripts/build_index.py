@@ -94,7 +94,7 @@ def main():
         f'<tr><td><a href="{GH}/{html.escape(s["repo"])}">{html.escape(s["repo"])}</a></td>'
         f'<td><strong>{html.escape(s["name"])}</strong><br><span class="muted">{html.escape(s["description"])}</span></td>'
         f'<td class="num">{s["n"]:,}</td><td class="num">{s["pages"]:,}</td>'
-        f'<td>{doi_link(s.get("doi", ""))}</td></tr>'
+        f'<td>{doi_link(s.get("doi", ""))}<br><span class="muted">v1.0.0: {doi_link(s.get("doi_v1", ""))}</span></td></tr>'
         for s in summary)
     data = json.dumps({"vols": vols, "lic": {k: v for k, v in LICENCES.items()},
                        "names": {s["repo"]: s["name"] for s in summary}},
@@ -190,7 +190,7 @@ footer { border-top: .12rem solid var(--gold); margin-top: 2rem; padding-bottom:
 <main>
 <h1>OCR library</h1>
 <p class="lede">Machine-read text of printed historical sources, read with Chandra 2 and Infinity-Parser from open scans:
-trade returns, shipping registers, parliamentary papers, census tables, directories and reference works.
+trade returns, shipping registers, parliamentary papers, census tables, directories, official lists and encyclopaedias.
 Each volume links to its text and to the scan it was read from.</p>
 
 <div class="kpis">
@@ -233,7 +233,7 @@ title, year, pages, licence, scan, text and raw links).</p>
 <tbody>{{COLL_ROWS}}</tbody>
 </table></div>
 <p class="muted">Each repository has a <code>manifest/volumes.tsv</code> with the source, OCR settings and licence
-of every volume, and a README on its layout. Each release is archived on Zenodo with a DOI: cite the DOI for the dataset, and the commit for a passage.</p>
+of every volume, and a README on its layout. Each release is archived on Zenodo. The first DOI covers all versions and always resolves to the latest; the second is the v1.0.0 release. Cite a DOI for the dataset, and the commit for a passage.</p>
 
 <h2>Citing a passage</h2>
 <p>Cite the printed work by volume and page, and the OCR text at a fixed commit so that line numbers never move.

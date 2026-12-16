@@ -6,20 +6,20 @@ Landing page for the machine-read text of printed historical sources made for
 
 The text itself lives in numbered repositories, one per collection:
 
-| Repository | Contents |
-|---|---|
-| [ocr_1](https://github.com/jburnford/ocr_1) | Global Ghost Acres sources: trade returns, directories, reference works |
-| [ocr_2](https://github.com/jburnford/ocr_2) | Canada: Sessional Papers and Trade and Navigation |
-| [ocr_3](https://github.com/jburnford/ocr_3) | Lloyd's Register of Shipping |
-| [ocr_4](https://github.com/jburnford/ocr_4) | Cotton in India |
-| [ocr_5](https://github.com/jburnford/ocr_5) | Encyclopaedia Britannica, first to eighth editions, 1771–1860 |
-| [ocr_6](https://github.com/jburnford/ocr_6) | Colonial Office List, 1867–1966 (Infinity-Parser and Chandra) |
+| Repository | Contents | DOI (all versions) |
+|---|---|---|
+| [ocr_1](https://github.com/jburnford/ocr_1) | Global Ghost Acres sources: trade returns, directories, reference works | [10.5281/zenodo.25306644](https://doi.org/10.5281/zenodo.25306644) |
+| [ocr_2](https://github.com/jburnford/ocr_2) | Canada: Sessional Papers and Trade and Navigation | [10.5281/zenodo.25306675](https://doi.org/10.5281/zenodo.25306675) |
+| [ocr_3](https://github.com/jburnford/ocr_3) | Lloyd's Register of Shipping | [10.5281/zenodo.25306677](https://doi.org/10.5281/zenodo.25306677) |
+| [ocr_4](https://github.com/jburnford/ocr_4) | Cotton in India | [10.5281/zenodo.25306681](https://doi.org/10.5281/zenodo.25306681) |
+| [ocr_5](https://github.com/jburnford/ocr_5) | Encyclopaedia Britannica, first to eighth editions, 1771–1860 | [10.5281/zenodo.25306723](https://doi.org/10.5281/zenodo.25306723) |
+| [ocr_6](https://github.com/jburnford/ocr_6) | Colonial Office List, 1867–1966 (Infinity-Parser and Chandra) | [10.5281/zenodo.25306725](https://doi.org/10.5281/zenodo.25306725) |
 
 Each repository has a `manifest/volumes.tsv` listing every volume with its title,
 date, source scan, licence and text path. The page here is built from those
 manifests; `docs/all_volumes.tsv` is the combined list.
 
-Each release is archived on Zenodo with a DOI (listed on the landing page).
+Each release is archived on Zenodo with a DOI (listed on the landing page; the "all versions" DOI resolves to the latest release).
 
 The text is raw OCR (Chandra 2; Infinity-Parser2-Pro for the Colonial Office Lists), uncorrected. To cite a passage, link the text file
 at a fixed commit with its line numbers, and give the scan page.

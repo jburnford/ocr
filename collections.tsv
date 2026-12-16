@@ -1,7 +1,7 @@
-repo	name	description	text_layout	doi
-ocr_1	Global Ghost Acres sources	Trade returns, commercial dictionaries, industry manuals, census occupation tables and trade directories behind Global Ghost Acres, 1830s–1920s.	gz_folder	10.5281/zenodo.25306645
-ocr_2	Canada: Sessional Papers and Trade and Navigation	Sessional Papers of the Dominion of Canada, 1867–1900 (Canadiana), and the Tables of the Trade and Navigation of Canada and the Province of Canada (publications.gc.ca).	plain	10.5281/zenodo.25306676
-ocr_3	Lloyd's Register of Shipping	Lloyd's Register of Shipping, 1830–1900, from scans on the Internet Archive (most from Lloyd's Register Foundation, Heritage & Education Centre).	plain	10.5281/zenodo.25306678
-ocr_4	Cotton in India	Printed sources on cotton growing and the cotton trade in India and its markets, 1815–1885, from scans on the Internet Archive.	plain	10.5281/zenodo.25306682
-ocr_5	Encyclopaedia Britannica, 1771–1860	The first eight editions of the Encyclopaedia Britannica, with the supplements of 1801 and 1824, read from National Library of Scotland page images.	plain	
-ocr_6	Colonial Office List	The Colonial Office List, the Dominions Office and Colonial Office List and the Commonwealth Relations Office List, 1867–1966, from scans on the Internet Archive; 22 editions read by both Infinity-Parser and Chandra.	plain	
+repo	name	description	text_layout	doi	doi_v1
+ocr_1	Global Ghost Acres sources	Trade returns, commercial dictionaries, industry manuals, census occupation tables and trade directories behind Global Ghost Acres, 1830s–1920s.	gz_folder	10.5281/zenodo.25306644	10.5281/zenodo.25306645
+ocr_2	Canada: Sessional Papers and Trade and Navigation	Sessional Papers of the Dominion of Canada, 1867–1900 (Canadiana), and the Tables of the Trade and Navigation of Canada and the Province of Canada (publications.gc.ca).	plain	10.5281/zenodo.25306675	10.5281/zenodo.25306676
+ocr_3	Lloyd's Register of Shipping	Lloyd's Register of Shipping, 1830–1900, from scans on the Internet Archive (most from Lloyd's Register Foundation, Heritage & Education Centre).	plain	10.5281/zenodo.25306677	10.5281/zenodo.25306678
+ocr_4	Cotton in India	Printed sources on cotton growing and the cotton trade in India and its markets, 1815–1885, from scans on the Internet Archive.	plain	10.5281/zenodo.25306681	10.5281/zenodo.25306682
+ocr_5	Encyclopaedia Britannica, 1771–1860	The first eight editions of the Encyclopaedia Britannica, with the supplements of 1801 and 1824, read from National Library of Scotland page images.	plain	10.5281/zenodo.25306723	10.5281/zenodo.25306724
+ocr_6	Colonial Office List	The Colonial Office List, the Dominions Office and Colonial Office List and the Commonwealth Relations Office List, 1867–1966, from scans on the Internet Archive; 22 editions read by both Infinity-Parser and Chandra.	plain	10.5281/zenodo.25306725	10.5281/zenodo.25306726
