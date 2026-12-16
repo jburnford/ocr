@@ -189,7 +189,7 @@ footer { border-top: .12rem solid var(--gold); margin-top: 2rem; padding-bottom:
 <header><nav><a href="./">OCR library</a><a class="dim" href="https://jimclifford.ca/spark-drive-archive/">Global Ghost Acres</a><a class="dim" href="{{GH}}/ocr">GitHub</a></nav></header>
 <main>
 <h1>OCR library</h1>
-<p class="lede">Machine-read text of printed historical sources, read with Chandra 2 and Infinity-Parser from open scans:
+<p class="lede">Machine-read text of printed historical sources, read with Chandra 2, Infinity-Parser and olmOCR from open scans:
 trade returns, shipping registers, parliamentary papers, census tables, directories, official lists and encyclopaedias.
 Each volume links to its text and to the scan it was read from.</p>
 
@@ -249,7 +249,7 @@ In the plain-text repositories (ocr_2 onward) each volume is one Markdown file; 
 scans. Each repository's manifest gives the licence of every volume.</p>
 
 <h2>How it was made</h2>
-<p>Text read with <a href="https://huggingface.co/datalab-to/chandra-ocr-2">Chandra 2</a>, and for the Colonial Office Lists also with <a href="https://huggingface.co/infly/Infinity-Parser2-Pro">Infinity-Parser2-Pro</a>, on Digital Research
+<p>Text read with <a href="https://huggingface.co/datalab-to/chandra-ocr-2">Chandra 2</a>, and for the Colonial Office Lists also with <a href="https://huggingface.co/infly/Infinity-Parser2-Pro">Infinity-Parser2-Pro</a>, and the Philosophical Transactions with <a href="https://github.com/allenai/olmocr">olmOCR</a>, on Digital Research
 Alliance of Canada and university GPU clusters, 2026. This page is built by <code>scripts/build_index.py</code>
 from the repositories' manifests.</p>
 </main>

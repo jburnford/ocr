@@ -15,6 +15,7 @@ The text itself lives in numbered repositories, one per collection:
 | [ocr_5](https://github.com/jburnford/ocr_5) | Encyclopaedia Britannica, first to eighth editions, 1771–1860 | [10.5281/zenodo.25306723](https://doi.org/10.5281/zenodo.25306723) |
 | [ocr_6](https://github.com/jburnford/ocr_6) | Colonial Office List, 1867–1966 (Infinity-Parser and Chandra) | [10.5281/zenodo.25306725](https://doi.org/10.5281/zenodo.25306725) |
 | [ocr_7](https://github.com/jburnford/ocr_7) | India Office List, 1861–1947 (British Library) | [10.5281/zenodo.25306899](https://doi.org/10.5281/zenodo.25306899) |
+| [ocr_8](https://github.com/jburnford/ocr_8) | Philosophical Transactions of the Royal Society, 1665–1869 (olmOCR) | to come |
 
 Each repository has a `manifest/volumes.tsv` listing every volume with its title,
 date, source scan, licence and text path. The page here is built from those
@@ -22,7 +23,7 @@ manifests; `docs/all_volumes.tsv` is the combined list.
 
 Each release is archived on Zenodo with a DOI (listed on the landing page; the "all versions" DOI resolves to the latest release).
 
-The text is raw OCR (Chandra 2; Infinity-Parser2-Pro for the Colonial Office Lists), uncorrected. To cite a passage, link the text file
+The text is raw OCR (Chandra 2; Infinity-Parser2-Pro for the Colonial Office Lists; olmOCR for the Philosophical Transactions), uncorrected. To cite a passage, link the text file
 at a fixed commit with its line numbers, and give the scan page.
 
 ## Rebuild
