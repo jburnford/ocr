@@ -15,7 +15,7 @@ The text itself lives in numbered repositories, one per collection:
 | [ocr_5](https://github.com/jburnford/ocr_5) | Encyclopaedia Britannica, first to eighth editions, 1771–1860 | [10.5281/zenodo.25306723](https://doi.org/10.5281/zenodo.25306723) |
 | [ocr_6](https://github.com/jburnford/ocr_6) | Colonial Office List, 1867–1966 (Infinity-Parser and Chandra) | [10.5281/zenodo.25306725](https://doi.org/10.5281/zenodo.25306725) |
 | [ocr_7](https://github.com/jburnford/ocr_7) | India Office List, 1861–1947 (British Library) | [10.5281/zenodo.25306899](https://doi.org/10.5281/zenodo.25306899) |
-| [ocr_8](https://github.com/jburnford/ocr_8) | Philosophical Transactions of the Royal Society, 1665–1869 (olmOCR) | to come |
+| [ocr_8](https://github.com/jburnford/ocr_8) | Philosophical Transactions of the Royal Society, 1665–1869 (olmOCR) | [10.5281/zenodo.25307130](https://doi.org/10.5281/zenodo.25307130) |
 
 Each repository has a `manifest/volumes.tsv` listing every volume with its title,
 date, source scan, licence and text path. The page here is built from those
