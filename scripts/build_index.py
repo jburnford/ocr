@@ -240,7 +240,7 @@ of every volume, and a README on its layout. Each release is archived on Zenodo.
 In the plain-text repositories (ocr_2 onward) each volume is one Markdown file; a line such as
 <code>12------</code> opens scan page 12 (counted from 0 in the order of the PDF):</p>
 <pre>https://raw.githubusercontent.com/jburnford/&lt;repo&gt;/&lt;commit&gt;/text/&lt;volume_id&gt;/&lt;volume_id&gt;.md</pre>
-<p>ocr_1 stores each volume gzipped, with the same page markers. In ocr_5 (Britannica) each page opens with a line such as <code>&lt;!-- page 12 | image 192263434.3.jpg --&gt;</code>, giving the page number from 1 and the National Library of Scotland image it was read from.</p>
+<p>ocr_1 stores each volume gzipped, with the same page markers. In ocr_5 (Britannica) each page opens with a line such as <code>&lt;!-- page 12 | image 192263434.3.jpg --&gt;</code>, giving the page number from 1 and the National Library of Scotland image it was read from. ocr_7 (India Office List) has no page markers: cite it by line, with the printed page.</p>
 
 <h2>Licences</h2>
 <p><span class="tag cc0">CC0 1.0</span> for text read from open scans of out-of-copyright works.
