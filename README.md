@@ -12,12 +12,16 @@ The text itself lives in numbered repositories, one per collection:
 | [ocr_2](https://github.com/jburnford/ocr_2) | Canada: Sessional Papers and Trade and Navigation |
 | [ocr_3](https://github.com/jburnford/ocr_3) | Lloyd's Register of Shipping |
 | [ocr_4](https://github.com/jburnford/ocr_4) | Cotton in India |
+| [ocr_5](https://github.com/jburnford/ocr_5) | Encyclopaedia Britannica, first to eighth editions, 1771–1860 |
+| [ocr_6](https://github.com/jburnford/ocr_6) | Colonial Office List, 1867–1966 (Infinity-Parser and Chandra) |
 
 Each repository has a `manifest/volumes.tsv` listing every volume with its title,
 date, source scan, licence and text path. The page here is built from those
 manifests; `docs/all_volumes.tsv` is the combined list.
 
-The text is raw OCR (Chandra), uncorrected. To cite a passage, link the text file
+Each release is archived on Zenodo with a DOI (listed on the landing page).
+
+The text is raw OCR (Chandra 2; Infinity-Parser2-Pro for the Colonial Office Lists), uncorrected. To cite a passage, link the text file
 at a fixed commit with its line numbers, and give the scan page.
 
 ## Rebuild

@@ -45,6 +45,13 @@ def year_of(row):
     return None
 
 
+def doi_link(doi):
+    if not doi:
+        return '<span class="muted">to come</span>'
+    d = html.escape(doi)
+    return f'<a href="https://doi.org/{d}">{d}</a>'
+
+
 def main():
     local = sys.argv[sys.argv.index("--local") + 1] if "--local" in sys.argv else None
     cols = list(csv.DictReader(open(ROOT / "collections.tsv", encoding="utf-8"), delimiter="\t"))
@@ -86,7 +93,8 @@ def main():
     coll_rows = "".join(
         f'<tr><td><a href="{GH}/{html.escape(s["repo"])}">{html.escape(s["repo"])}</a></td>'
         f'<td><strong>{html.escape(s["name"])}</strong><br><span class="muted">{html.escape(s["description"])}</span></td>'
-        f'<td class="num">{s["n"]:,}</td><td class="num">{s["pages"]:,}</td></tr>'
+        f'<td class="num">{s["n"]:,}</td><td class="num">{s["pages"]:,}</td>'
+        f'<td>{doi_link(s.get("doi", ""))}</td></tr>'
         for s in summary)
     data = json.dumps({"vols": vols, "lic": {k: v for k, v in LICENCES.items()},
                        "names": {s["repo"]: s["name"] for s in summary}},
@@ -122,7 +130,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OCR library</title>
-<meta name="description" content="Machine-read text (Chandra 2) of printed historical sources: trade, shipping, parliamentary, census and reference volumes, with links to each volume's text and scan.">
+<meta name="description" content="Machine-read text of printed historical sources: trade, shipping, parliamentary, census, colonial and reference volumes, with links to each volume's text and scan.">
 <style>
 :root { color-scheme: light; --ink:#1e242b; --muted:#5c6672; --bg:#f8f6f1; --surface:#fff; --border:#dfd9cc;
   --accent:#1d4e6b; --navy:#17374b; --gold:#b58d3d; }
@@ -181,7 +189,7 @@ footer { border-top: .12rem solid var(--gold); margin-top: 2rem; padding-bottom:
 <header><nav><a href="./">OCR library</a><a class="dim" href="https://jimclifford.ca/spark-drive-archive/">Global Ghost Acres</a><a class="dim" href="{{GH}}/ocr">GitHub</a></nav></header>
 <main>
 <h1>OCR library</h1>
-<p class="lede">Machine-read text of printed historical sources, read with Chandra 2 from open scans:
+<p class="lede">Machine-read text of printed historical sources, read with Chandra 2 and Infinity-Parser from open scans:
 trade returns, shipping registers, parliamentary papers, census tables, directories and reference works.
 Each volume links to its text and to the scan it was read from.</p>
 
@@ -221,18 +229,18 @@ title, year, pages, licence, scan, text and raw links).</p>
 
 <h2>Repositories</h2>
 <div class="tablewrap"><table>
-<thead><tr><th>Repo</th><th>Collection</th><th>Volumes</th><th>Pages</th></tr></thead>
+<thead><tr><th>Repo</th><th>Collection</th><th>Volumes</th><th>Pages</th><th>Zenodo</th></tr></thead>
 <tbody>{{COLL_ROWS}}</tbody>
 </table></div>
 <p class="muted">Each repository has a <code>manifest/volumes.tsv</code> with the source, OCR settings and licence
-of every volume, and a README on its layout.</p>
+of every volume, and a README on its layout. Each release is archived on Zenodo with a DOI: cite the DOI for the dataset, and the commit for a passage.</p>
 
 <h2>Citing a passage</h2>
 <p>Cite the printed work by volume and page, and the OCR text at a fixed commit so that line numbers never move.
 In the plain-text repositories (ocr_2 onward) each volume is one Markdown file; a line such as
 <code>12------</code> opens scan page 12 (counted from 0 in the order of the PDF):</p>
 <pre>https://raw.githubusercontent.com/jburnford/&lt;repo&gt;/&lt;commit&gt;/text/&lt;volume_id&gt;/&lt;volume_id&gt;.md</pre>
-<p>ocr_1 stores each volume gzipped, with the same page markers.</p>
+<p>ocr_1 stores each volume gzipped, with the same page markers. In ocr_5 (Britannica) each page opens with a line such as <code>&lt;!-- page 12 | image 192263434.3.jpg --&gt;</code>, giving the page number from 1 and the National Library of Scotland image it was read from.</p>
 
 <h2>Licences</h2>
 <p><span class="tag cc0">CC0 1.0</span> for text read from open scans of out-of-copyright works.
@@ -241,7 +249,7 @@ In the plain-text repositories (ocr_2 onward) each volume is one Markdown file; 
 scans. Each repository's manifest gives the licence of every volume.</p>
 
 <h2>How it was made</h2>
-<p>Text read with <a href="https://huggingface.co/datalab-to/chandra-ocr-2">Chandra 2</a> on Digital Research
+<p>Text read with <a href="https://huggingface.co/datalab-to/chandra-ocr-2">Chandra 2</a>, and for the Colonial Office Lists also with <a href="https://huggingface.co/infly/Infinity-Parser2-Pro">Infinity-Parser2-Pro</a>, on Digital Research
 Alliance of Canada and university GPU clusters, 2026. This page is built by <code>scripts/build_index.py</code>
 from the repositories' manifests.</p>
 </main>
