@@ -32,10 +32,10 @@ LICENCES = {
 }
 
 
-def read_manifest(repo, local):
+def read_manifest(repo, local, name="volumes.tsv"):
     if local:
-        return open(Path(local).expanduser() / repo / "manifest" / "volumes.tsv", encoding="utf-8").read()
-    req = urllib.request.Request(f"{RAW}/{repo}/main/manifest/volumes.tsv", headers={"User-Agent": "ocr-index/1.0"})
+        return open(Path(local).expanduser() / repo / "manifest" / name, encoding="utf-8").read()
+    req = urllib.request.Request(f"{RAW}/{repo}/main/manifest/{name}", headers={"User-Agent": "ocr-index/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8")
 
@@ -61,8 +61,25 @@ def main():
     vols, all_rows, summary = [], [], []
     for c in cols:
         repo = c["repo"]
-        rows = list(csv.DictReader(io.StringIO(read_manifest(repo, local)), delimiter="\t"))
+        rows = list(csv.DictReader(io.StringIO(read_manifest(repo, local, c.get("manifest") or "volumes.tsv")),
+                                   delimiter="\t"))
         n_rel = n_pages = 0
+        if c["text_layout"] == "gz_decades":  # ocr_11: one row per issue; list one entry per decade on the page
+            dec = {}
+            for r in rows:
+                d = r["text_path"].split("/")[1]
+                e = dec.setdefault(d, {"n": 0, "p": 0, "y": int(r["year"]), "l": r.get("licence", "")})
+                e["n"] += 1; e["p"] += int(r.get("scan_pages") or 0)
+                all_rows.append([repo, r["volume_id"], r["title"], r["year"], r.get("scan_pages", ""), r.get("licence", ""),
+                                 "released", r["source_url"], f"{GH}/{repo}/blob/main/{r['text_path']}",
+                                 f"{RAW}/{repo}/main/{r['text_path']}"])
+            for d, e in sorted(dec.items()):
+                t = f"{c['name']}, {d} ({e['n']:,} issues)"
+                vols.append({"c": repo, "id": f"text/{d}", "t": t, "k": t.lower(), "y": e["y"], "p": e["p"], "l": e["l"],
+                             "x": f"{GH}/{repo}/tree/main/text/{d}", "r": "", "u": "", "dec": e["n"]})
+                n_rel += e["n"]; n_pages += e["p"]
+            summary.append({**c, "n": n_rel, "pages": n_pages, "listed": 0})
+            continue
         for r in rows:
             released = r.get("status", "released") == "released"
             path = r.get("text_path") or ""
@@ -104,7 +121,7 @@ def main():
                       ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = TEMPLATE
     for key, val in {
-        "{{N_VOLS}}": f"{len(released):,}",
+        "{{N_VOLS}}": f"{sum(v.get('dec', 1) for v in released):,}",
         "{{N_PAGES}}": f"{pages:,}",
         "{{YEARS}}": f"{min(years)}–{max(years)}" if years else "",
         "{{N_REPOS}}": str(len(summary)),
@@ -197,7 +214,7 @@ trade returns, shipping registers, parliamentary papers, census tables, director
 Each volume links to its text and to the scan it was read from.</p>
 
 <div class="kpis">
-  <div class="kpi"><div class="val">{{N_VOLS}}</div><div class="lbl">Volumes with text</div></div>
+  <div class="kpi"><div class="val">{{N_VOLS}}</div><div class="lbl">Volumes and Gazette issues</div></div>
   <div class="kpi"><div class="val">{{N_PAGES}}</div><div class="lbl">Pages</div></div>
   <div class="kpi"><div class="val">{{YEARS}}</div><div class="lbl">Years printed</div></div>
   <div class="kpi"><div class="val">{{N_REPOS}}</div><div class="lbl">Repositories</div></div>
@@ -235,15 +252,15 @@ title, year, pages, licence, scan, text and raw links).</p>
 <thead><tr><th>Repo</th><th>Collection</th><th>Volumes</th><th>Pages</th><th>Zenodo</th></tr></thead>
 <tbody>{{COLL_ROWS}}</tbody>
 </table></div>
-<p class="muted">Each repository has a <code>manifest/volumes.tsv</code> with the source, OCR settings and licence
-of every volume, and a README on its layout. Each release is archived on Zenodo. The first DOI covers all versions and always resolves to the latest; the second is the v1.0.0 release. Cite a DOI for the dataset, and the commit for a passage.</p>
+<p class="muted">Each repository has a <code>manifest/volumes.tsv</code> (for the Gazette, <code>issues.tsv</code>) with the source, OCR settings and licence
+of every volume, and a README on its layout. The search lists the Gazette by decade; every issue is in all_volumes.tsv. Each release is archived on Zenodo. The first DOI covers all versions and always resolves to the latest; the second is the v1.0.0 release. Cite a DOI for the dataset, and the commit for a passage.</p>
 
 <h2>Citing a passage</h2>
 <p>Cite the printed work by volume and page, and the OCR text at a fixed commit so that line numbers never move.
 In the plain-text repositories (ocr_2 onward) each volume is one Markdown file; a line such as
 <code>12------</code> opens scan page 12 (counted from 0 in the order of the PDF):</p>
 <pre>https://raw.githubusercontent.com/jburnford/&lt;repo&gt;/&lt;commit&gt;/text/&lt;volume_id&gt;/&lt;volume_id&gt;.md</pre>
-<p>ocr_1 stores each volume gzipped, with the same page markers. In ocr_5 (Britannica) each page opens with a line such as <code>&lt;!-- page 12 | image 192263434.3.jpg --&gt;</code>, giving the page number from 1 and the National Library of Scotland image it was read from. ocr_7 (India Office List) has no page markers: cite it by line, with the printed page.</p>
+<p>ocr_1 stores each volume gzipped, with the same page markers. In ocr_5 (Britannica) each page opens with a line such as <code>&lt;!-- page 12 | image 192263434.3.jpg --&gt;</code>, giving the page number from 1 and the National Library of Scotland image it was read from. ocr_7 (India Office List) and ocr_11 (London Gazette) have no page markers: cite them by line, with the printed page. The Gazette's text is gzipped, one file per issue, and each issue links to its page on thegazette.co.uk.</p>
 
 <h2>Licences</h2>
 <p><span class="tag cc0">CC0 1.0</span> for text read from open scans of out-of-copyright works.
@@ -251,7 +268,8 @@ In the plain-text repositories (ocr_2 onward) each volume is one Markdown file; 
 <span class="tag nc">CC BY-NC 4.0</span> for the London and Kelly's directories read from University of Leicester
 scans. In ocr_1, <span class="tag nc">CC BY-NC 3.0</span> for four BioStor articles and
 <span class="tag sa">OGL 3.0</span> for a Kew list. In the Ceylon set, <span class="tag nc">CC BY-NC 3.0</span> for seven BioStor articles and
-<span class="tag sa">CC BY 4.0</span> for four works, following their scans' licences. Each repository's manifest
+<span class="tag sa">CC BY 4.0</span> for four works, following their scans' licences. The London Gazette is under the
+<span class="tag sa">OGL 3.0</span>, as on thegazette.co.uk: it contains public sector information licensed under the Open Government Licence v3.0. Each repository's manifest
 gives the licence of every volume.</p>
 
 <h2>How it was made</h2>

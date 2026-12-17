@@ -18,6 +18,7 @@ The text itself lives in numbered repositories, one per collection:
 | [ocr_8](https://github.com/jburnford/ocr_8) | Philosophical Transactions of the Royal Society, 1665–1869 (olmOCR) | [10.5281/zenodo.25307130](https://doi.org/10.5281/zenodo.25307130) |
 | [ocr_9](https://github.com/jburnford/ocr_9) | The Tropical Agriculturist, Colombo, 1881–1945 | [10.5281/zenodo.25307335](https://doi.org/10.5281/zenodo.25307335) |
 | [ocr_10](https://github.com/jburnford/ocr_10) | Printed sources on Ceylon, to 1949 | [10.5281/zenodo.25334396](https://doi.org/10.5281/zenodo.25334396) |
+| [ocr_11](https://github.com/jburnford/ocr_11) | The London Gazette, 1665–1960 (every issue) | to come |
 
 Each repository has a `manifest/volumes.tsv` listing every volume with its title,
 date, source scan, licence and text path. The page here is built from those
