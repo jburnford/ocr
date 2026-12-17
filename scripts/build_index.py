@@ -28,6 +28,7 @@ LICENCES = {
     "CC-BY-NC-4.0": ("CC BY-NC 4.0", "nc"),
     "CC-BY-NC-3.0": ("CC BY-NC 3.0", "nc"),
     "CC-BY-4.0": ("CC BY 4.0", "sa"),
+    "OGL-UK-3.0": ("OGL 3.0", "sa"),
 }
 
 
@@ -96,7 +97,7 @@ def main():
         f'<tr><td><a href="{GH}/{html.escape(s["repo"])}">{html.escape(s["repo"])}</a></td>'
         f'<td><strong>{html.escape(s["name"])}</strong><br><span class="muted">{html.escape(s["description"])}</span></td>'
         f'<td class="num">{s["n"]:,}</td><td class="num">{s["pages"]:,}</td>'
-        f'<td>{doi_link(s.get("doi", ""))}<br><span class="muted">v1.0.0: {doi_link(s.get("doi_v1", ""))}</span></td></tr>'
+        f'<td>{doi_link(s.get("doi", ""))}<br><span class="muted">{s.get("latest_version") or "v1.0.0"}: {doi_link(s.get("latest_doi") or s.get("doi_v1", ""))}</span></td></tr>'
         for s in summary)
     data = json.dumps({"vols": vols, "lic": {k: v for k, v in LICENCES.items()},
                        "names": {s["repo"]: s["name"] for s in summary}},
@@ -248,7 +249,8 @@ In the plain-text repositories (ocr_2 onward) each volume is one Markdown file; 
 <p><span class="tag cc0">CC0 1.0</span> for text read from open scans of out-of-copyright works.
 <span class="tag sa">CC BY-SA 4.0</span> where the scan itself carries that licence (most Lloyd's Register volumes).
 <span class="tag nc">CC BY-NC 4.0</span> for the London and Kelly's directories read from University of Leicester
-scans. In the Ceylon set, <span class="tag nc">CC BY-NC 3.0</span> for seven BioStor articles and
+scans. In ocr_1, <span class="tag nc">CC BY-NC 3.0</span> for four BioStor articles and
+<span class="tag sa">OGL 3.0</span> for a Kew list. In the Ceylon set, <span class="tag nc">CC BY-NC 3.0</span> for seven BioStor articles and
 <span class="tag sa">CC BY 4.0</span> for four works, following their scans' licences. Each repository's manifest
 gives the licence of every volume.</p>
 

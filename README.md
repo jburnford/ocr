@@ -8,7 +8,7 @@ The text itself lives in numbered repositories, one per collection:
 
 | Repository | Contents | DOI (all versions) |
 |---|---|---|
-| [ocr_1](https://github.com/jburnford/ocr_1) | Global Ghost Acres sources: trade returns, directories, reference works | [10.5281/zenodo.25306644](https://doi.org/10.5281/zenodo.25306644) |
+| [ocr_1](https://github.com/jburnford/ocr_1) | Global Ghost Acres sources: trade returns, consular reports, directories, reference works | [10.5281/zenodo.25306644](https://doi.org/10.5281/zenodo.25306644) |
 | [ocr_2](https://github.com/jburnford/ocr_2) | Canada: Sessional Papers and Trade and Navigation | [10.5281/zenodo.25306675](https://doi.org/10.5281/zenodo.25306675) |
 | [ocr_3](https://github.com/jburnford/ocr_3) | Lloyd's Register of Shipping | [10.5281/zenodo.25306677](https://doi.org/10.5281/zenodo.25306677) |
 | [ocr_4](https://github.com/jburnford/ocr_4) | Cotton in India | [10.5281/zenodo.25306681](https://doi.org/10.5281/zenodo.25306681) |
