@@ -109,6 +109,12 @@ title, year, pages, licence, scan, text and raw links).</p>
 <p class="muted">Each repository has a <code>manifest/volumes.tsv</code> (for the Gazette, <code>issues.tsv</code>) with the source, OCR settings and licence
 of every volume, and a README on its layout. The search lists the Gazette by decade; every issue is in all_volumes.tsv. Each release is archived on Zenodo. The first DOI covers all versions and always resolves to the latest; the second is the v1.0.0 release. Cite a DOI for the dataset, and the commit for a passage.</p>
 
+<h2>Contributing</h2>
+<p>All these sets are in the Zenodo community <a href="https://zenodo.org/communities/vlm-llm-transcription">VLM and LLM
+Transcription of Historical Sources</a>, which is open to anyone depositing machine transcriptions of historical
+sources. <a href="contribute.md">Instructions for contributors and their agents</a> set out what a deposit needs, and
+<a href="check_deposit.py">check_deposit.py</a> checks a deposit before it is published.</p>
+
 <h2>Citing a passage</h2>
 <p>Cite the printed work by volume and page, and the OCR text at a fixed commit so that line numbers never move.
 In the plain-text repositories (ocr_2 onward) each volume is one Markdown file; a line such as
